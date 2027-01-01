@@ -1,0 +1,46 @@
+{
+  "data": "engine/data/processed/premier_league_fixtures.parquet",
+  "source": "openfootball/england CC0 scores already stored in engine/data",
+  "history_seasons": "1992/93 through 2014/15",
+  "validation_seasons": [
+    "2015/16",
+    "2016/17",
+    "2017/18"
+  ],
+  "test_seasons": [
+    "2018/19",
+    "2019/20",
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25",
+    "2025/26",
+    "2026/27"
+  ],
+  "cutoff_2026_27": "2026-10-12",
+  "elo": {
+    "k": 12.0,
+    "home_advantage": 100.0,
+    "season_carry": 0.85,
+    "promoted_rating": 1450.0,
+    "mapping": "ordinal logit on pre-match Elo difference, refit at each season start"
+  },
+  "dixon_coles": {
+    "xi_per_day": 0.003,
+    "window_days": 2920,
+    "refit_cadence": "once per match date, using matches on earlier dates only",
+    "promoted_prior": "mean attack and defence of teams present in the previous fit and absent from the current fitting window; fallback attack -0.20, defence 0.20",
+    "small_sample_ridge": "teams with fewer than 20 window matches are shrunk toward the promoted prior; other teams are shrunk lightly toward the previous fit"
+  },
+  "frequency": "expanding historical home/draw/away rates from earlier scored matches",
+  "gap": "not fit; GAP needs performance statistics, not goals alone",
+  "excluded_sources": [
+    "football-data.co.uk",
+    "StatsBomb",
+    "FBref",
+    "Understat",
+    "odds",
+    "xG"
+  ]
+}

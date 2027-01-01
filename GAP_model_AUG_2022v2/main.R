@@ -1,4 +1,48 @@
-setwd("~/Library/CloudStorage/OneDrive-LoughboroughUniversity/LUL/Modules/21LLP502 - Dissertation/Dissertation/Data/GAP/GAP_model_AUG_2022v2")
+# Original MSc dissertation analysis (Loughborough University, 2022).
+# Resolve this script's directory so the analysis can be run from a clone.
+.dissertation_dir <- (function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) == 1) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg))))
+  }
+  if (!is.null(sys.frames()[[1]]$ofile)) {
+    return(dirname(normalizePath(sys.frames()[[1]]$ofile)))
+  }
+  getwd()
+})()
+setwd(.dissertation_dir)
+
+.required_files <- c(
+  "data/Brazil_new.csv",
+  "data/Mexico_new.csv",
+  "data/Colombia_new.csv",
+  "data/England_new.csv",
+  "data/Italy_new.csv",
+  "data/Spain_new.csv",
+  "data_all_modified.csv"
+)
+.missing_files <- .required_files[!file.exists(.required_files)]
+if (length(.missing_files) > 0) {
+  stop(
+    paste0(
+      "Missing Wyscout-derived files:\n  - ",
+      paste(.missing_files, collapse = "\n  - "),
+      "\nThese extracts are proprietary and are not redistributed. ",
+      "See README.md and DATA.md in this directory."
+    ),
+    call. = FALSE
+  )
+}
+
+if (!interactive()) {
+  view <- function(...) invisible(NULL)
+} else if (!exists("view", mode = "function")) {
+  view <- function(x, ...) {
+    utils::View(x)
+    invisible(x)
+  }
+}
 
 library(tidyverse)
 library(readxl)
@@ -396,10 +440,16 @@ view(data_all)
 rps(data_all$Away_win,data.matrix(data.frame(zeros = as.numeric(1 - data_all$p_away), ones = as.numeric(data_all$p_away))))
 rps(data_all$Draw,data.matrix(data.frame(zeros = as.numeric(1 - data_all$p_draw), ones = as.numeric(data_all$p_draw))))
 
-data(Loss)
-MCS <- MCSprocedure(Loss=Loss[,1:5],alpha=0.2,B=5000,statistic='Tmax',cl=NULL)
-
-typeof(Loss[,1:5])
+# The 2022 script called MCS on an example dataset named Loss and passed cl=.
+# Those calls do not run on current R/MCS, so the original block is retained
+# but skipped if it cannot execute.
+tryCatch({
+	data(Loss)
+	MCS <- MCSprocedure(Loss=Loss[,1:5],alpha=0.2,B=5000,statistic='Tmax',cl=NULL)
+	typeof(Loss[,1:5])
+}, error = function(e) {
+	message("Skipping original MCS example block: ", conditionMessage(e))
+})
 
 Model_13_LL <- LossLevel(se(as.numeric(data_all$Home_win),as.numeric(data_all$p_home)),ae(as.numeric(data_all$Home_win),as.numeric(data_all$p_home)))
 Model_12_LL <- LossLevel(se(as.numeric(data_all$Home_win),as.numeric(data_all$p_home)),ae(as.numeric(data_all$Home_win),as.numeric(data_all$p_home)))
@@ -417,10 +467,18 @@ Model_1_LL <- LossLevel(se(as.numeric(data_all$Home_win),as.numeric(data_all$p_h
 
 Model_LL <- data.frame(Model_12_LL,Model_13_LL,Model_11_LL,Model_10_LL,Model_9_LL,Model_8_LL,Model_7_LL,Model_6_LL,Model_5_LL,Model_4_LL,Model_3_LL,Model_2_LL,Model_1_LL)
 view(Model_LL)
-MCS <- MCSprocedure(Model_LL,alpha=0.2,B=5000,statistic='Tmax',cl=NULL)
+tryCatch({
+	MCS <- MCSprocedure(Model_LL,alpha=0.2,B=5000,statistic='Tmax',cl=NULL)
+}, error = function(e) {
+	message("Skipping original MCS comparison block: ", conditionMessage(e))
+})
 
 
-rankProbScore(as.vector(data_all$Home_win),data.matrix(data.frame(zeros = as.numeric(1 - data_all$p_home), ones = as.numeric(data_all$p_home))))
+if (exists("rankProbScore", mode = "function")) {
+	rankProbScore(as.vector(data_all$Home_win),data.matrix(data.frame(zeros = as.numeric(1 - data_all$p_home), ones = as.numeric(data_all$p_home))))
+} else {
+	message("Skipping rankProbScore: function is not available in the installed verification package.")
+}
 data_all$Home_win
 as.vector(data_all$Home_win)
 dim(data.matrix(data.frame(zeros = as.numeric(1 - data_all$p_home), ones = as.numeric(data_all$p_home))))
