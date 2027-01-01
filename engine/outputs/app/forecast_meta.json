@@ -1,0 +1,368 @@
+{
+  "generated_at_utc": "2027-01-01T20:18:17Z",
+  "model": "Dixon-Coles",
+  "xi_per_day": 0.003,
+  "window_days": 2920,
+  "refit_cadence": "once per match date, using scored matches on earlier dates only",
+  "data": "engine/data/processed/premier_league_fixtures.parquet",
+  "source": "openfootball/england CC0 scores already stored in engine/data",
+  "season": "2026/27",
+  "n_unscored_forecasts": 320,
+  "n_scored_2026_27": 60,
+  "last_scored_date": "2026-10-12",
+  "label": "model output, not a certainty",
+  "fits": [
+    {
+      "match_date": "2026-10-17",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1096161674652081,
+      "home_advantage": 0.19019607282776615,
+      "success": true
+    },
+    {
+      "match_date": "2026-10-18",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098911788167193,
+      "home_advantage": 0.18071184751181205,
+      "success": true
+    },
+    {
+      "match_date": "2026-10-19",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10981350291984819,
+      "home_advantage": 0.1794071311094289,
+      "success": true
+    },
+    {
+      "match_date": "2026-10-23",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.11003131506711418,
+      "home_advantage": 0.17907307164396197,
+      "success": true
+    },
+    {
+      "match_date": "2026-10-24",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983422489346059,
+      "home_advantage": 0.1788330268402374,
+      "success": true
+    },
+    {
+      "match_date": "2026-10-25",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10978299385831629,
+      "home_advantage": 0.17875154422645026,
+      "success": true
+    },
+    {
+      "match_date": "2026-10-31",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098299135861148,
+      "home_advantage": 0.17868942245395603,
+      "success": true
+    },
+    {
+      "match_date": "2026-11-01",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10985350107783436,
+      "home_advantage": 0.17864793156408648,
+      "success": true
+    },
+    {
+      "match_date": "2026-11-02",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10986310682918991,
+      "home_advantage": 0.1786384627406418,
+      "success": true
+    },
+    {
+      "match_date": "2026-11-07",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10986974373049928,
+      "home_advantage": 0.17864462856537444,
+      "success": true
+    },
+    {
+      "match_date": "2026-11-21",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10985816218037352,
+      "home_advantage": 0.1787746232450051,
+      "success": true
+    },
+    {
+      "match_date": "2026-11-28",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10988643123738338,
+      "home_advantage": 0.17868709426889276,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-02",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1099053213003209,
+      "home_advantage": 0.17877178911235397,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-05",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10990129210096163,
+      "home_advantage": 0.1787371376539067,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-12",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098882314496385,
+      "home_advantage": 0.17874937287276232,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-19",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10991235625536878,
+      "home_advantage": 0.17873345219272677,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-26",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10982678648479817,
+      "home_advantage": 0.17710765973260492,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-27",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1097992523045142,
+      "home_advantage": 0.17802931943710504,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-29",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10984509889124561,
+      "home_advantage": 0.17822063456364695,
+      "success": true
+    },
+    {
+      "match_date": "2026-12-30",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10982394779818362,
+      "home_advantage": 0.17813397827204042,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-01",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10982878333963739,
+      "home_advantage": 0.17823677038887115,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-02",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098391090117216,
+      "home_advantage": 0.17820871382375023,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-03",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983313662113467,
+      "home_advantage": 0.17814958395247255,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-05",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10982654944454501,
+      "home_advantage": 0.17820052277950757,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-06",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983261389443322,
+      "home_advantage": 0.17818906111475347,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-07",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983244966131929,
+      "home_advantage": 0.17821313083871734,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-16",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983620692675354,
+      "home_advantage": 0.1781826312302131,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-23",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10981460911385507,
+      "home_advantage": 0.17820775320010054,
+      "success": true
+    },
+    {
+      "match_date": "2027-01-30",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983506019824567,
+      "home_advantage": 0.17817333147453646,
+      "success": true
+    },
+    {
+      "match_date": "2027-02-06",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983728384343538,
+      "home_advantage": 0.17819597325725534,
+      "success": true
+    },
+    {
+      "match_date": "2027-02-10",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10981705288617188,
+      "home_advantage": 0.17820436762000946,
+      "success": true
+    },
+    {
+      "match_date": "2027-02-20",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098216335006878,
+      "home_advantage": 0.1781968745630095,
+      "success": true
+    },
+    {
+      "match_date": "2027-02-27",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10982766541365643,
+      "home_advantage": 0.17819679173249453,
+      "success": true
+    },
+    {
+      "match_date": "2027-03-03",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983827851285158,
+      "home_advantage": 0.17819959743832617,
+      "success": true
+    },
+    {
+      "match_date": "2027-03-13",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10983654484185149,
+      "home_advantage": 0.17821008896216894,
+      "success": true
+    },
+    {
+      "match_date": "2027-03-20",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10982910817355712,
+      "home_advantage": 0.17820884353413155,
+      "success": true
+    },
+    {
+      "match_date": "2027-04-10",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10984619541926557,
+      "home_advantage": 0.1782259528598935,
+      "success": true
+    },
+    {
+      "match_date": "2027-04-17",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098325353070769,
+      "home_advantage": 0.17817373279058482,
+      "success": true
+    },
+    {
+      "match_date": "2027-04-24",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10986395765822586,
+      "home_advantage": 0.17818729408759948,
+      "success": true
+    },
+    {
+      "match_date": "2027-05-01",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10985151179180513,
+      "home_advantage": 0.17816207777923812,
+      "success": true
+    },
+    {
+      "match_date": "2027-05-08",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10984501143611697,
+      "home_advantage": 0.17815316783204185,
+      "success": true
+    },
+    {
+      "match_date": "2027-05-15",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10996431165046584,
+      "home_advantage": 0.17892657969902,
+      "success": true
+    },
+    {
+      "match_date": "2027-05-23",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.10985477513334299,
+      "home_advantage": 0.17841799931492558,
+      "success": true
+    },
+    {
+      "match_date": "2027-05-30",
+      "n_history": 13226,
+      "last_scored_date": "2026-10-12",
+      "rho": -0.1098854356161818,
+      "home_advantage": 0.17842837760308936,
+      "success": true
+    }
+  ]
+}

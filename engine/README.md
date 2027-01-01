@@ -68,3 +68,24 @@ Dixon-Coles, Elo, and the frequency baseline are the existing results-only
 forecasts on the same matches.
 
 Outputs are written to `outputs/venue_strength/`.
+
+## Prediction app
+
+```bash
+python3 -m pip install -r engine/requirements.txt
+PYTHONPATH=engine/src python3 engine/src/forecast_upcoming.py
+PYTHONPATH=engine/src python3 engine/src/app.py --host 127.0.0.1 --port 8765
+```
+
+Then open `http://127.0.0.1:8765/`.
+
+The app shows upcoming fixtures from the fixture table, Dixon-Coles home win,
+draw, and away win probabilities from earlier scored matches only, and the
+held-out comparison already computed for Dixon-Coles, Venue Strength Ratings,
+Elo, and the frequency baseline. Dixon-Coles is the current model because it
+had the best held-out RPS. Probabilities are labelled as model output, not as
+certainties.
+
+2026/27 fixtures after 12 October 2026 stay unscored unless the fixture table
+already contains a score. Scores are never invented. The app uses only the CC0
+openfootball data already stored in `engine/data`.

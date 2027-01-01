@@ -1,0 +1,76 @@
+:root {
+  --ink: #1b2430;
+  --muted: #5b6775;
+  --line: #d7dee6;
+  --paper: #f6f4ef;
+  --card: #ffffff;
+  --accent: #1f4e79;
+  --banner: #eef4ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.45;
+}
+
+header, main, footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+}
+
+h1, h2 { font-weight: 600; margin: 0.2rem 0 0.6rem; }
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: var(--accent); margin: 0; }
+.lede, .note, footer { color: var(--muted); }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0.35rem 0.7rem;
+}
+
+nav a.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.banner {
+  background: var(--banner);
+  border: 1px solid #c9d7c2;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  margin: 1rem 0;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+tr.current { background: #eef3f8; }
+
+footer { padding-bottom: 2rem; }
