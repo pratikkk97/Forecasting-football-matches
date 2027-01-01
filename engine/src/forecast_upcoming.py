@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Dixon-Coles forecasts for unscored Premier League fixtures.
 
-Uses only CC0 scores already stored in engine/data. A fixture is predicted from
-scored matches on earlier dates only. Scores are never invented. 2026/27
-fixtures after 12 October 2026 stay unscored unless the fixture table itself
-already contains a score from the openfootball source.
+Uses scored matches already stored in engine/data: CC0 openfootball scores, plus
+Wikipedia CC BY-SA 4.0 scores joined to the CC0 fixture list. A fixture is
+predicted from scored matches on earlier dates only. Scores are never invented.
 """
 
 from __future__ import annotations
@@ -102,7 +101,7 @@ def main() -> None:
         "window_days": 2920,
         "refit_cadence": "once per match date, using scored matches on earlier dates only",
         "data": "engine/data/processed/premier_league_fixtures.parquet",
-        "source": "openfootball/england CC0 scores already stored in engine/data",
+        "source": "CC0 openfootball fixtures and scores, plus Wikipedia CC BY-SA 4.0 scores joined to that fixture list",
         "season": SEASON,
         "n_unscored_forecasts": int(len(predictions)),
         "n_scored_2026_27": int(season["scored"].sum()),

@@ -23,8 +23,9 @@ PYTHONPATH=engine/src python3 engine/src/validate_fixtures.py
 - `data/processed/team_name_map.parquet` and `team_name_map.csv` — source label to canonical club name
 - `SOURCE.md` — source, licence, and download time
 
-2026/27 matches after 12 October 2026 are flagged unscored in this source.
-Scores are never invented.
+2026/27 matches after 12 October 2026 are unscored in the CC0 openfootball
+source. Later scores may be joined from the cited Wikipedia article under
+CC BY-SA 4.0. Scores are never invented.
 
 ## Results-only models
 
@@ -80,12 +81,20 @@ PYTHONPATH=engine/src python3 engine/src/app.py --host 127.0.0.1 --port 8765
 Then open `http://127.0.0.1:8765/`.
 
 The app shows upcoming fixtures from the fixture table, Dixon-Coles home win,
-draw, and away win probabilities from earlier scored matches only, and the
-held-out comparison already computed for Dixon-Coles, Venue Strength Ratings,
-Elo, and the frequency baseline. Dixon-Coles is the current model because it
-had the best held-out RPS. Probabilities are labelled as model output, not as
-certainties.
+draw, and away win probabilities from earlier scored matches only, scored
+2026/27 matches, and the held-out comparison already computed for Dixon-Coles,
+Venue Strength Ratings, Elo, and the frequency baseline. Dixon-Coles is the
+current model because it had the best held-out RPS. Probabilities are labelled
+as model output, not as certainties.
 
-2026/27 fixtures after 12 October 2026 stay unscored unless the fixture table
-already contains a score. Scores are never invented. The app uses only the CC0
-openfootball data already stored in `engine/data`.
+To add the cited Wikipedia scores:
+
+```bash
+PYTHONPATH=engine/src python3 engine/src/ingest_wikipedia_scores.py
+PYTHONPATH=engine/src python3 engine/src/forecast_upcoming.py
+```
+
+The fixture list and scores through 12 October 2026 stay CC0 openfootball.
+Later 2026/27 scores come from Wikipedia revision 1394442324 and are
+CC BY-SA 4.0. The app attributes Wikipedia and notes that licence. Scores are
+never invented.

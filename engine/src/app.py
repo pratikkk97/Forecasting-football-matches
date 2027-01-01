@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Small Premier League prediction app.
 
-Serves upcoming fixtures, Dixon-Coles model probabilities, and the held-out
-comparison already computed for Dixon-Coles, Venue Strength Ratings, Elo, and
-the frequency baseline. Predictions are labelled as model output.
+Serves upcoming fixtures, Dixon-Coles model probabilities, scored 2026/27
+matches, and the held-out comparison already computed for Dixon-Coles, Venue
+Strength Ratings, Elo, and the frequency baseline. Predictions are labelled as
+model output. Wikipedia scores are attributed as CC BY-SA 4.0.
 """
 
 from __future__ import annotations
@@ -11,7 +12,6 @@ from __future__ import annotations
 import argparse
 import html
 import json
-from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -26,8 +26,10 @@ FRESHNESS_PATH = ENGINE_ROOT / "outputs" / "app" / "score_freshness.json"
 COMPARISON_PATH = ENGINE_ROOT / "outputs" / "venue_strength" / "metrics.csv"
 STYLE_PATH = ENGINE_ROOT / "app" / "style.css"
 
-TODAY = date(2027, 1, 1)
 SEASON = "2026/27"
+CUTOFF = pd.Timestamp("2026-10-12")
+WIKI_REVISION_URL = "https://en.wikipedia.org/w/index.php?oldid=1394442324"
+WIKI_LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 
 MODEL_LABELS = {
     "dixon_coles": "Dixon-Coles",
@@ -66,6 +68,13 @@ def load_predictions() -> pd.DataFrame:
     return frame
 
 
+def load_season_fixtures() -> pd.DataFrame:
+    fixtures = pd.read_parquet(FIXTURES_PATH)
+    season = fixtures[fixtures["season"] == SEASON].copy()
+    season["match_date"] = pd.to_datetime(season["match_date"])
+    return season.sort_values(["match_date", "kickoff"], kind="mergesort")
+
+
 def load_comparison() -> pd.DataFrame:
     metrics = pd.read_csv(COMPARISON_PATH)
     held = metrics[(metrics["split"] == "test") & (metrics["season"] == "ALL")].copy()
@@ -78,10 +87,22 @@ def pct(value: float) -> str:
     return f"{100.0 * float(value):.1f}%"
 
 
+def attribution_html() -> str:
+    return (
+        "<p>Fixture list and scores through 12 October 2026: "
+        '<a href="https://github.com/openfootball/england">openfootball/england</a>, CC0 1.0. '
+        "Later 2026/27 scores: Wikipedia contributors, "
+        f'<a href="{WIKI_REVISION_URL}">2026–27 Premier League</a>, revision 1394442324, '
+        f'<a href="{WIKI_LICENCE_URL}">CC BY-SA 4.0</a>. '
+        "The added scores are CC BY-SA 4.0. Original dissertation files are not used.</p>"
+    )
+
+
 def layout(title: str, body: str, active: str) -> bytes:
     nav = []
     for href, label, key in (
         ("/", "Upcoming fixtures", "fixtures"),
+        ("/results", "Scored matches", "results"),
         ("/unscored", "All unscored fixtures", "unscored"),
         ("/comparison", "Held-out comparison", "comparison"),
         ("/about", "About the model", "about"),
@@ -107,7 +128,7 @@ def layout(title: str, body: str, active: str) -> bytes:
     {body}
   </main>
   <footer>
-    <p>Scores and fixtures come from the CC0 openfootball table already stored in engine/data. Original dissertation files are not used.</p>
+    {attribution_html()}
   </footer>
 </body>
 </html>
@@ -128,7 +149,7 @@ def fixture_table(rows: pd.DataFrame) -> str:
     if rows.empty:
         return "<p>No fixtures in this view.</p>"
     parts = [
-        '<table>',
+        "<table>",
         "<thead><tr>"
         "<th>Date</th><th>Kick-off</th><th>Home</th><th>Away</th>"
         "<th>Home win</th><th>Draw</th><th>Away win</th>"
@@ -154,13 +175,43 @@ def fixture_table(rows: pd.DataFrame) -> str:
     return "\n".join(parts)
 
 
+def results_table(rows: pd.DataFrame) -> str:
+    if rows.empty:
+        return "<p>No scored matches in this view.</p>"
+    parts = [
+        "<table>",
+        "<thead><tr>"
+        "<th>Date</th><th>Kick-off</th><th>Home</th><th>Score</th><th>Away</th><th>Score source</th>"
+        "</tr></thead><tbody>",
+    ]
+    for _, row in rows.iterrows():
+        kickoff = "" if pd.isna(row.kickoff) else str(row.kickoff)
+        source = str(row.score_source) if "score_source" in row and pd.notna(row.score_source) else ""
+        licence = str(row.score_licence) if "score_licence" in row and pd.notna(row.score_licence) else ""
+        source_label = f"{source} ({licence})" if licence else source
+        parts.append(
+            "<tr>"
+            f"<td>{html.escape(pd.Timestamp(row.match_date).date().isoformat())}</td>"
+            f"<td>{html.escape(kickoff)}</td>"
+            f"<td>{html.escape(str(row.home_team))}</td>"
+            f"<td>{int(row.home_score)}–{int(row.away_score)}</td>"
+            f"<td>{html.escape(str(row.away_team))}</td>"
+            f"<td>{html.escape(source_label)}</td>"
+            "</tr>"
+        )
+    parts.append("</tbody></table>")
+    return "\n".join(parts)
+
+
 def page_fixtures(predictions: pd.DataFrame, freshness: dict, upcoming_only: bool) -> bytes:
-    today = pd.Timestamp(TODAY)
     if upcoming_only:
-        rows = predictions[predictions["match_date"] >= today].copy()
+        latest = predictions["history_last_date"].max() if "history_last_date" in predictions.columns else None
+        rows = predictions.copy()
+        if latest and not pd.isna(latest):
+            rows = predictions[predictions["match_date"] > pd.Timestamp(latest)].copy()
         title = "Upcoming fixtures"
         intro = (
-            f"<p>Unscored fixtures dated {TODAY.isoformat()} or later, taken from the fixture table. "
+            "<p>Unscored fixtures after the latest scored match, taken from the fixture table. "
             "Each probability uses only scored matches on earlier dates.</p>"
         )
         active = "fixtures"
@@ -168,8 +219,8 @@ def page_fixtures(predictions: pd.DataFrame, freshness: dict, upcoming_only: boo
         rows = predictions.copy()
         title = "All unscored fixtures"
         intro = (
-            "<p>Every 2026/27 fixture that is still unscored in the engine data, including dates that have already passed. "
-            "Those later matches stay unscored because no reusable open score was added to the fixture table.</p>"
+            "<p>Every 2026/27 fixture that is still unscored. "
+            "Scores were added only where Wikipedia recorded a result that joined to the CC0 fixture list.</p>"
         )
         active = "unscored"
     body = (
@@ -182,10 +233,26 @@ def page_fixtures(predictions: pd.DataFrame, freshness: dict, upcoming_only: boo
     return layout(title, body, active)
 
 
+def page_results(season: pd.DataFrame, freshness: dict) -> bytes:
+    scored = season[season["scored"]].copy()
+    later = scored[scored["match_date"] > CUTOFF].copy()
+    body = (
+        "<h2>Scored matches</h2>"
+        + freshness_banner(freshness)
+        + f"<p>{len(scored)} scored 2026/27 matches. "
+        + f"{len(later)} of those are after 12 October 2026 and use Wikipedia CC BY-SA 4.0 scores joined to the CC0 fixture dates.</p>"
+        + "<h3>Matches after 12 October 2026</h3>"
+        + results_table(later)
+        + "<h3>All scored 2026/27 matches</h3>"
+        + results_table(scored)
+    )
+    return layout("Scored matches", body, "results")
+
+
 def page_comparison(held: pd.DataFrame) -> bytes:
     parts = [
         "<h2>Held-out comparison</h2>",
-        "<p>These scores were already computed on 3,100 held-out matches from 2018/19 through the 60 scored 2026/27 matches on or before 12 October 2026. Lower RPS, log loss, and Brier are better. Accuracy is reported but is a weak primary metric.</p>",
+        "<p>These scores were already computed on 3,100 held-out matches from 2018/19 through the 60 scored 2026/27 matches on or before 12 October 2026. Lower RPS, log loss, and Brier are better. Accuracy is reported but is a weak primary metric. This comparison was not recomputed after the later Wikipedia scores were added.</p>",
         "<table>",
         "<thead><tr><th>Model</th><th>n</th><th>RPS</th><th>Log loss</th><th>Brier</th><th>Accuracy</th></tr></thead><tbody>",
     ]
@@ -214,18 +281,21 @@ def page_comparison(held: pd.DataFrame) -> bytes:
 def page_about(meta: dict, freshness: dict) -> bytes:
     last_scored = html.escape(str(meta.get("last_scored_date", "unknown")))
     generated = html.escape(str(meta.get("generated_at_utc", "unknown")))
+    n_scored = html.escape(str(meta.get("n_scored_2026_27", "unknown")))
     body = f"""
     <h2>About the model</h2>
     {freshness_banner(freshness)}
     <p>The current model is Dixon-Coles, a goals model mapped to home win, draw, and away win from the score grid. It is current because it had the best held-out ranked probability score among the models already compared.</p>
     <ul>
-      <li>Training scores: CC0 openfootball results already stored in <code>engine/data</code>.</li>
+      <li>Fixture list and scores through 12 October 2026: CC0 openfootball results in <code>engine/data</code>.</li>
+      <li>Later 2026/27 scores: Wikipedia revision 1394442324, CC BY-SA 4.0, joined to the CC0 fixture list.</li>
+      <li>Scored 2026/27 matches: {n_scored}.</li>
       <li>Last scored 2026/27 match in that table: {last_scored}.</li>
       <li>Time decay: xi = 0.003 per day, 8-year fitting window.</li>
       <li>A fixture is predicted from scored matches on earlier dates only.</li>
       <li>Forecasts generated at {generated} UTC.</li>
     </ul>
-    <p>The percentages are model output. They are not certainties. football-data.co.uk, paid APIs, FBref, Understat, and scraped sites are not used.</p>
+    <p>The percentages are model output. They are not certainties. football-data.co.uk, Solio, ESPN, FBref, paid APIs, Understat, and scraped sites are not used.</p>
     """
     return layout("About the model", body, "about")
 
@@ -235,6 +305,7 @@ class AppHandler(BaseHTTPRequestHandler):
     comparison: pd.DataFrame
     freshness: dict
     meta: dict
+    season: pd.DataFrame
 
     def log_message(self, format: str, *args) -> None:  # noqa: A003
         sys_stderr = __import__("sys").stderr
@@ -248,6 +319,9 @@ class AppHandler(BaseHTTPRequestHandler):
             return
         if path == "/":
             self._send(page_fixtures(self.predictions, self.freshness, upcoming_only=True), "text/html; charset=utf-8")
+            return
+        if path == "/results":
+            self._send(page_results(self.season, self.freshness), "text/html; charset=utf-8")
             return
         if path == "/unscored":
             self._send(page_fixtures(self.predictions, self.freshness, upcoming_only=False), "text/html; charset=utf-8")
@@ -284,6 +358,7 @@ def main() -> None:
     AppHandler.predictions = load_predictions()
     AppHandler.comparison = load_comparison()
     AppHandler.freshness = load_freshness()
+    AppHandler.season = load_season_fixtures()
     AppHandler.meta = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
     server = ThreadingHTTPServer((args.host, args.port), AppHandler)
     print(f"serving http://{args.host}:{args.port}", flush=True)

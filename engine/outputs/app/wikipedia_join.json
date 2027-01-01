@@ -1,0 +1,19 @@
+{
+  "wikipedia_revision": 1394442324,
+  "wikipedia_scores_parsed": 181,
+  "cc0_scores_kept": 60,
+  "wikipedia_scores_added": 121,
+  "scored_2026_27": 181,
+  "unscored_2026_27": 199,
+  "latest_scored_date": "2027-01-01",
+  "cc0_wikipedia_mismatches": 0,
+  "leeds_everton": [
+    {
+      "match_date": "2027-01-01",
+      "home_score": 3,
+      "away_score": 1,
+      "score_source": "wikipedia"
+    }
+  ],
+  "joined_at_utc": "2027-01-01T23:22:12Z"
+}

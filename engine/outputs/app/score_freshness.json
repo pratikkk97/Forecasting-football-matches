@@ -1,48 +1,13 @@
 {
-  "checked_at_utc": "2027-01-01T20:16:00Z",
-  "later_scores_used": false,
-  "engine_last_scored_date": "2026-10-12",
-  "engine_scored_2026_27": 60,
-  "engine_unscored_2026_27": 320,
-  "summary": "No reusable open score after 12 October 2026 was added to the fixture table. Those 320 fixtures stay unscored. Scores were not invented.",
-  "open_sources_checked": [
-    {
-      "source": "openfootball/england 2026-27/1-premierleague.txt",
-      "licence": "CC0-1.0",
-      "later_scores": false,
-      "note": "Last scored line remains Coventry City 4-1 Newcastle United on 12 October 2026. Last commit on that file: 1 December 2026."
-    },
-    {
-      "source": "openfootball/football.json 2026-27/en.1.json",
-      "licence": "CC0-1.0",
-      "later_scores": false,
-      "note": "Matchday 7 onward has no score field. This file is generated from the england Football.TXT source."
-    },
-    {
-      "source": "footballcsv/england",
-      "licence": "CC0-1.0",
-      "later_scores": false,
-      "note": "Latest season folder is 2020-21. 2026-27/eng.1.csv returned 404."
-    },
-    {
-      "source": "TheSportsDB free API, league 4328, season 2026-2027",
-      "licence": "official free API for development lookup",
-      "later_scores": false,
-      "note": "Returned 15 events, rounds 1-2 only."
-    },
-    {
-      "source": "AIDb English Premier League match results",
-      "licence": "CC0-1.0, derived from openfootball football.json",
-      "later_scores": false,
-      "note": "Current-season rows stop at matchday 5 in the published sample; the dataset is an openfootball derivative."
-    }
-  ],
-  "not_used": [
-    "football-data.co.uk",
-    "paid APIs",
-    "FBref",
-    "Understat",
-    "scraped sites"
-  ],
-  "wikipedia_cc_by_sa": "Wikipedia's 2026-27 Premier League article is CC BY-SA 4.0 and, on this check, reports 180 matches with statistics correct as of 30 December 2026. Those later scores were not ingested: this build uses only open data already stored in engine/, and Wikipedia was not adopted as the training store."
+  "later_scores_used": true,
+  "latest_scored_date": "2027-01-01",
+  "scored_2026_27": 181,
+  "unscored_2026_27": 199,
+  "cc0_scores_kept": 60,
+  "wikipedia_scores_added": 121,
+  "summary": "2026/27 scores now run through 1 January 2027: 181 scored matches. The 60 scores through 12 October 2026 remain the CC0 openfootball scores. 121 later scores were joined from Wikipedia revision 1394442324. Remaining fixtures stay unscored. Scores were not invented.",
+  "wikipedia_cc_by_sa": "Later 2026/27 scores come from Wikipedia contributors, “2026–27 Premier League”, revision 1394442324, and are CC BY-SA 4.0. The results grid has scores but not dates, so each score was joined to the CC0 openfootball fixture list. Attribution and share-alike apply to the added scores.",
+  "wikipedia_revision": 1394442324,
+  "wikipedia_url": "https://en.wikipedia.org/w/index.php?oldid=1394442324",
+  "licence_added_scores": "CC BY-SA 4.0"
 }

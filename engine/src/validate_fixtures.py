@@ -109,9 +109,20 @@ def main() -> int:
         unflagged_after = after & ~season_2026["unscored_in_source"]
         if unflagged_after.any():
             fail(
-                f"{int(unflagged_after.sum())} 2026/27 rows after 12 October 2026 are not flagged unscored",
+                f"{int(unflagged_after.sum())} 2026/27 rows after 12 October 2026 are not flagged unscored in the CC0 source",
                 errors,
             )
+        later_scored = after & season_2026["scored"]
+        if later_scored.any():
+            if "score_source" not in season_2026.columns:
+                fail("later 2026/27 scores are present without a score_source column", errors)
+            else:
+                bad_source = later_scored & (season_2026["score_source"] != "wikipedia")
+                if bad_source.any():
+                    fail(
+                        f"{int(bad_source.sum())} scored 2026/27 rows after 12 October 2026 are not marked as Wikipedia scores",
+                        errors,
+                    )
         invented = (~season_2026["scored"]) & (
             season_2026["home_score"].notna() | season_2026["away_score"].notna()
         )

@@ -24,7 +24,7 @@ header, main, footer {
   padding: 1.25rem 1.25rem 0;
 }
 
-h1, h2 { font-weight: 600; margin: 0.2rem 0 0.6rem; }
+h1, h2, h3 { font-weight: 600; margin: 0.2rem 0 0.6rem; }
 .kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: var(--accent); margin: 0; }
 .lede, .note, footer { color: var(--muted); }
 
@@ -74,3 +74,4 @@ th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 tr.current { background: #eef3f8; }
 
 footer { padding-bottom: 2rem; }
+footer a, .banner a, main a { color: var(--accent); }
