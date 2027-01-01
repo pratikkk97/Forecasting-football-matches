@@ -48,3 +48,23 @@ Validation is chronological walk-forward. Hyperparameters are chosen on
 matches on or before 12 October 2026.
 
 Outputs are written to `outputs/results_only/`.
+
+## Venue Strength Ratings
+
+```bash
+PYTHONPATH=engine/src python3 engine/src/train_venue_strength.py
+```
+
+Venue Strength Ratings keep four ratings per team: home attack, home defence,
+away attack, and away defence. Attack is goals scored in that venue. Defence is
+goals conceded in that venue. A match is predicted from the home team's home
+ratings and the away team's away ratings, and the prediction is written before
+the ratings are updated. This model is not GAP.
+
+The same chronological protocol is used: history through 2014/15,
+hyperparameters on 2015/16-2017/18, held-out test from 2018/19 through the 60
+scored 2026/27 matches on or before 12 October 2026. Comparison scores for
+Dixon-Coles, Elo, and the frequency baseline are the existing results-only
+forecasts on the same matches.
+
+Outputs are written to `outputs/venue_strength/`.
