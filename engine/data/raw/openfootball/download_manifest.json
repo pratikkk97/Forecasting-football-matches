@@ -1,0 +1,227 @@
+{
+  "source": "openfootball/england",
+  "source_url": "https://github.com/openfootball/england",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "ref": "master",
+  "commit_sha": "00cad7f57d557747f29980b0879f358a9386b89b",
+  "downloaded_at_utc": "2027-01-01T17:32:20Z",
+  "files": [
+    {
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/LICENSE.md",
+      "bytes": 6555,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    {
+      "path": "archive/1990s/1992-93/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1992-93/1-premierleague.txt",
+      "bytes": 26226,
+      "sha256": "04cca9228396eb4a10fed1434a633dc72b3cc2455c5492e8e1cd0051bbee45d1"
+    },
+    {
+      "path": "archive/1990s/1993-94/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1993-94/1-premierleague.txt",
+      "bytes": 26357,
+      "sha256": "d4799a25b672cf5ebaa057b15f3ddf3f1bc6ebfb96b412bb1279911e99b57da3"
+    },
+    {
+      "path": "archive/1990s/1994-95/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1994-95/1-premierleague.txt",
+      "bytes": 26331,
+      "sha256": "2a341b4a6409df60919518c53b1b71c469e3b1e41f6f5b4314717929f833469a"
+    },
+    {
+      "path": "archive/1990s/1995-96/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1995-96/1-premierleague.txt",
+      "bytes": 21801,
+      "sha256": "3880e675fed30d3ebc8d09f39d627786ea5302f5dfa959817d44c8125eb63306"
+    },
+    {
+      "path": "archive/1990s/1996-97/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1996-97/1-premierleague.txt",
+      "bytes": 21662,
+      "sha256": "f5316030157af2838fddc1ed03500016d198f50fa686609083a09be1660c1410"
+    },
+    {
+      "path": "archive/1990s/1997-98/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1997-98/1-premierleague.txt",
+      "bytes": 21261,
+      "sha256": "1301060e17c90bb954cfcfc74035d914f71a121578264b60a55c4f19c3a6dd67"
+    },
+    {
+      "path": "archive/1990s/1998-99/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1998-99/1-premierleague.txt",
+      "bytes": 25849,
+      "sha256": "05fe9061a69f9780aa677bd0b61f9b6c1550ca697a40ba62b3dec4ac69eab4cd"
+    },
+    {
+      "path": "archive/1990s/1999-00/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/archive/1990s/1999-00/1-premierleague.txt",
+      "bytes": 18883,
+      "sha256": "b34cf17c4efa0f58d094227196c33339c6037920785c199901b6310d56bfffb8"
+    },
+    {
+      "path": "2000-01/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2000-01/1-premierleague.txt",
+      "bytes": 25115,
+      "sha256": "7e2c9a4cd150457bf64758f8e3ed2888d03ddceb6c2724f14b5cf8dfb62caa55"
+    },
+    {
+      "path": "2001-02/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2001-02/1-premierleague.txt",
+      "bytes": 25276,
+      "sha256": "509132a30232c25d6cfe4c378584d952851496bc28808b4e67c50adef22ae7cb"
+    },
+    {
+      "path": "2002-03/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2002-03/1-premierleague.txt",
+      "bytes": 25371,
+      "sha256": "e131c09cc49ea63d0dda4135f4ad1788060539ba4b42b53a5bb6d814c640ad63"
+    },
+    {
+      "path": "2003-04/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2003-04/1-premierleague.txt",
+      "bytes": 25233,
+      "sha256": "eff6df81bfae32d851d3133a39590ad5e1c788afbb99fb18305df7f98e183234"
+    },
+    {
+      "path": "2004-05/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2004-05/1-premierleague.txt",
+      "bytes": 25287,
+      "sha256": "f9bfe729b156b058ffa99812986697d85c98cb9f92eb5b30da3d5cf75634ff58"
+    },
+    {
+      "path": "2005-06/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2005-06/1-premierleague.txt",
+      "bytes": 25568,
+      "sha256": "5517e867e5eed8cb8c5dcbdc8a51be41bba5db819788009e964ae0b240130638"
+    },
+    {
+      "path": "2006-07/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2006-07/1-premierleague.txt",
+      "bytes": 25157,
+      "sha256": "126dbd915bd1921607e00f41e29cc68cc2a74a3a1eed64f2d1b49ac8e18102e1"
+    },
+    {
+      "path": "2007-08/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2007-08/1-premierleague.txt",
+      "bytes": 24949,
+      "sha256": "0f29f3e359d0e7516a40f37511e245e4839a5a6698900cf0d7ad663d26dd4096"
+    },
+    {
+      "path": "2008-09/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2008-09/1-premierleague.txt",
+      "bytes": 24986,
+      "sha256": "08577f5944dffe384f7b0b53e70bf145fbffa9889ffee31f75995a24f849637b"
+    },
+    {
+      "path": "2009-10/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2009-10/1-premierleague.txt",
+      "bytes": 25335,
+      "sha256": "266457c9d957da4ceccd79c406e20018b99b1d1e702c14c5a20b92cfb8ba29ae"
+    },
+    {
+      "path": "2010-11/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2010-11/1-premierleague.txt",
+      "bytes": 25417,
+      "sha256": "676573313526484ccfa63da2c618a3c1c4e87f4f1870f66294c06845d4192f3b"
+    },
+    {
+      "path": "2011-12/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2011-12/1-premierleague.txt",
+      "bytes": 25294,
+      "sha256": "fcd336da7961ac675639b35df9354351e591747ee16f375fe2008b2423bc0bb5"
+    },
+    {
+      "path": "2012-13/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2012-13/1-premierleague.txt",
+      "bytes": 24945,
+      "sha256": "6751b13d79d21f887a60b1d3ffee765c40382c4366a39229cecc4f05ce351198"
+    },
+    {
+      "path": "2013-14/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2013-14/1-premierleague.txt",
+      "bytes": 24849,
+      "sha256": "331824e65125a38d9f7818308fdef6e665329ff3cff692b6290b0087c1a6d0de"
+    },
+    {
+      "path": "2014-15/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2014-15/1-premierleague.txt",
+      "bytes": 24931,
+      "sha256": "94114132eb20e9affe1645906e19dc6ddb58681945abc0f80fe3e8aa32ba5824"
+    },
+    {
+      "path": "2015-16/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2015-16/1-premierleague.txt",
+      "bytes": 25019,
+      "sha256": "5f150bc89de4bf39527716999396994d02f0ac1d8fa8978b3d513e7e3262a27a"
+    },
+    {
+      "path": "2016-17/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2016-17/1-premierleague.txt",
+      "bytes": 25033,
+      "sha256": "6d66020cb09c03c15abdc005e8832c83ca89697ae0dfa3b44859369fdf2883af"
+    },
+    {
+      "path": "2017-18/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2017-18/1-premierleague.txt",
+      "bytes": 25299,
+      "sha256": "c20171e80a6dd35d1177c11166a7be402daa58bfa3fd5689f76e2705ecfb74b7"
+    },
+    {
+      "path": "2018-19/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2018-19/1-premierleague.txt",
+      "bytes": 25485,
+      "sha256": "58db3b0250ae01086f0f1df7a38e1315fc933423da53de94fdd36c7b977ca877"
+    },
+    {
+      "path": "2019-20/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2019-20/1-premierleague.txt",
+      "bytes": 25421,
+      "sha256": "9e711ff4549859ca4cdccf56fd1a1b92663e0f1fc9aa00a66f6d5d983c292c63"
+    },
+    {
+      "path": "2020-21/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2020-21/1-premierleague.txt",
+      "bytes": 27068,
+      "sha256": "2123fa19c676d0194c69380dceb61f9413bfe6b89eb6c538cd269d8d856ba255"
+    },
+    {
+      "path": "2021-22/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2021-22/1-premierleague.txt",
+      "bytes": 26953,
+      "sha256": "592df232fbc7c2f36ec3e643eef608f77fcbf7d8da0706c94c99248d60b932b3"
+    },
+    {
+      "path": "2022-23/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2022-23/1-premierleague.txt",
+      "bytes": 26495,
+      "sha256": "c85a2f8ac64975435b8359eb923eaa09e48f33d47672c8b32d2c6e99a8cec5f0"
+    },
+    {
+      "path": "2023-24/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2023-24/1-premierleague.txt",
+      "bytes": 26357,
+      "sha256": "0bfb4a7fffe0b1bf7318955686eafeb28fc9676346ae433259e7409d69551450"
+    },
+    {
+      "path": "2024-25/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2024-25/1-premierleague.txt",
+      "bytes": 30316,
+      "sha256": "e39716b01af0c8654a9fae7b5555e6b02f506ea05239e0d0eef41936ba80e1e3"
+    },
+    {
+      "path": "2025-26/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2025-26/1-premierleague.txt",
+      "bytes": 51782,
+      "sha256": "38c1de56c9e9b6662c7efc1420b7e1fe00dddbb502fe72d8f759e773ba3c093b"
+    },
+    {
+      "path": "2026-27/1-premierleague.txt",
+      "url": "https://raw.githubusercontent.com/openfootball/england/master/2026-27/1-premierleague.txt",
+      "bytes": 22970,
+      "sha256": "4ac909b3d483b71345a06e7649744b2d9a2b3ab68cbdad1866d12372fbebc03a"
+    }
+  ]
+}
