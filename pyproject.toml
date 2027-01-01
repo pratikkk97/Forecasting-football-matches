@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools==75.6.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-forecast"
+version = "1.0.0"
+description = "Walk-forward Premier League 1X2 forecasting on CC0 openfootball scores, with the original GAP-rating MSc dissertation preserved alongside."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Pratik Shetty" }]
+dependencies = [
+    "numpy==2.2.1",
+    "pandas==2.2.3",
+    "pyarrow==18.1.0",
+    "scipy==1.15.1",
+    "matplotlib==3.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "ruff==0.8.6",
+]
+
+[project.scripts]
+football-forecast = "reproduce:main"
+
+[tool.setuptools]
+package-dir = { "" = "engine/src" }
+py-modules = [
+    "download_openfootball",
+    "metrics",
+    "parse_premier_league",
+    "paths",
+    "plot_results",
+    "reproduce",
+    "results_models",
+    "team_names",
+    "train_results_only",
+    "train_venue_strength",
+    "validate_fixtures",
+    "venue_strength",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["engine/src"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["engine/src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

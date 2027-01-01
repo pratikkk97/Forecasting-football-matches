@@ -1,0 +1,3 @@
+# Kept so existing engine commands continue to work.
+# Prefer the repository-root pins in requirements.txt / pyproject.toml.
+-r ../requirements.txt
