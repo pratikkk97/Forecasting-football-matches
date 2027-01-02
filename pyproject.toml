@@ -30,6 +30,7 @@ football-forecast = "reproduce:main"
 [tool.setuptools]
 package-dir = { "" = "engine/src" }
 py-modules = [
+    "bootstrap_held_out",
     "download_openfootball",
     "metrics",
     "parse_premier_league",
