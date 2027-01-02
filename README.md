@@ -101,7 +101,7 @@ When the licensed Wyscout extracts were present locally, the original script was
 
 Premier League scores used by the engine come from [openfootball/england](https://github.com/openfootball/england) and are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The published run uses commit `00cad7f57d557747f29980b0879f358a9386b89b`. Please credit openfootball when reusing the scores.
 
-Wyscout match statistics are proprietary. The original CSVs and the derived dissertation tables have been removed from the working tree. They remain in git history, so a clone of the full history can still recover them. Purging that history would rewrite published commits and has not been done. See [`docs/DATA.md`](docs/DATA.md).
+Wyscout match statistics are proprietary. The original CSVs and the derived dissertation tables are not in the working tree or in the rewritten history of the published branches. A clone of a current branch does not contain those files. GitHub may still serve a pre-rewrite commit by its old SHA for a time; those commits are no longer on any branch. See [`docs/DATA.md`](docs/DATA.md).
 
 ## Limitations and next steps
 

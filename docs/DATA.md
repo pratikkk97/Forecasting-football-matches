@@ -18,10 +18,13 @@ The published results use commit
 ## Wyscout (used only by the 2022 dissertation)
 
 Wyscout match statistics are proprietary. The original CSVs and the derived
-tables `data_all.csv`, `data_all_season.csv`, and `data_all_modified.csv` have
-been removed from the working tree. They remain in git history. A full clone
-can still recover those files. Removing them from history would rewrite
-published commits, and that step has not been taken.
+tables `data_all.csv`, `data_all_season.csv`, and `data_all_modified.csv` are
+not in the working tree or in the rewritten history of the published branches.
+A clone of a current branch does not contain those files.
+
+GitHub may still retain unreachable commits from before the rewrite and serve
+them by SHA for a time. Those commits are not part of the current branches.
+Anyone who already cloned the old history may still hold the files locally.
 
 See `GAP_model_AUG_2022v2/DATA.md` for the file names the R script expects.
 
