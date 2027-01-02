@@ -9,8 +9,8 @@ GAP was not fit: goals alone cannot identify GAP attacking-performance ratings.
 - Hyperparameters chosen on validation seasons: 2015/16, 2016/17, 2017/18.
 - Held-out test seasons: 2018/19, 2019/20, 2020/21, 2021/22, 2022/23, 2023/24, 2024/25, 2025/26, 2026/27.
 - 2026/27 is scored only through 12 October 2026 (60 matches). Later fixtures stay unscored.
-- No random split. A match is predicted from earlier results only.
-- Same-day leakage rule: if any kick-off that day is missing, the whole day is predicted before any of that day's results are used. If every kick-off is present, Elo and the frequency baseline update after each kick-off. Dixon-Coles is refit once per match date from earlier dates only.
+- No random split. Every model predicts all matches on a date before any result from that date is used.
+- Same-day rule: kick-off times are stored, and no model updates from an earlier kick-off on the same date. Dixon-Coles is refit once per match date from earlier dates only.
 
 ## Chosen hyperparameters
 

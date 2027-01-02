@@ -25,14 +25,13 @@ engine/data/raw/
 engine/data/processed/
 engine/SOURCE.md
 
-# Large regenerated model outputs. Compact metrics and figures are committed.
+# Large regenerated model outputs. Compact metrics, search grids and figures are committed.
 engine/outputs/**/*.parquet
 engine/outputs/**/*.csv
-engine/outputs/**/hyperparameter_search.json
 engine/outputs/app/
 
 # Proprietary Wyscout extracts and files derived from them.
-# These must not be committed. See dissertation/DATA.md.
+# These must not be committed. See GAP_model_AUG_2022v2/DATA.md.
 GAP_model_AUG_2022v2/data/*.csv
 GAP_model_AUG_2022v2/data_all.csv
 GAP_model_AUG_2022v2/data_all_modified.csv

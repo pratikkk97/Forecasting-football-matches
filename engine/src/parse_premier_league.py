@@ -10,13 +10,15 @@ from pathlib import Path
 
 import pandas as pd
 
+from paths import (
+    ENGINE_ROOT,
+    FIXTURES_PATH,
+    MANIFEST_PATH,
+    PROCESSED_DIR,
+    RAW_ROOT,
+)
 from team_names import TEAM_NAME_MAP, canonical_team_name
 
-ENGINE_ROOT = Path(__file__).resolve().parents[1]
-RAW_ROOT = ENGINE_ROOT / "data" / "raw" / "openfootball" / "england"
-MANIFEST_PATH = ENGINE_ROOT / "data" / "raw" / "openfootball" / "download_manifest.json"
-PROCESSED_DIR = ENGINE_ROOT / "data" / "processed"
-FIXTURES_PATH = PROCESSED_DIR / "premier_league_fixtures.parquet"
 TEAM_MAP_PATH = PROCESSED_DIR / "team_name_map.parquet"
 TEAM_MAP_CSV_PATH = PROCESSED_DIR / "team_name_map.csv"
 SOURCE_NOTE_PATH = ENGINE_ROOT / "SOURCE.md"

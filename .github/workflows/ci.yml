@@ -18,7 +18,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
+          python -m pip install -e .
       - name: Lint
         run: ruff check engine/src tests
       - name: Test
         run: pytest
+      - name: Check installed paths from the repository root
+        run: |
+          python -c "import paths; assert paths.ENGINE_ROOT.name == 'engine'; assert paths.RESULTS_DIR.name == 'results'"
+          python -m pip install .
+          python -c "import paths; assert paths.ENGINE_ROOT.name == 'engine'; assert 'site-packages' not in str(paths.ENGINE_ROOT)"
