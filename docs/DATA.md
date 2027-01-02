@@ -21,12 +21,16 @@ Wyscout match statistics are proprietary. The working tree does not ship the
 original CSVs or the derived tables `data_all.csv`, `data_all_season.csv`, and
 `data_all_modified.csv`.
 
-Most of those paths under `GAP_model_AUG_2022v2/` were removed from rewritten
-branch history. One extract remains reachable from the current branches: the
-root-level `Brazil_new.csv` introduced in commit `98d5944` and later deleted
-from the tree. Closed pull-request refs and other pre-rewrite SHAs can still
-reach more of the old files. Anyone who already cloned that history may still
-hold the files locally.
+All proprietary Wyscout CSVs, including the root-level `Brazil_new.csv` from
+commit `98d5944` and the dissertation extracts under `GAP_model_AUG_2022v2/`,
+have been removed from rewritten branch history (`main` and every `cursor/*`
+branch tip). A fresh clone that only fetches those branches cannot reach the
+files.
+
+Closed pull-request refs (for example the heads of closed PRs #1 and #2),
+other pre-rewrite SHAs, and GitHub caches can still hold or serve the old
+blobs until GitHub Support purges them. Anyone who already cloned that history
+may still hold the files locally.
 
 See `GAP_model_AUG_2022v2/DATA.md` for the file names the R script expects.
 

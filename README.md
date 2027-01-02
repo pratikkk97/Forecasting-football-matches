@@ -108,7 +108,7 @@ When the licensed Wyscout extracts were present locally, the original script was
 
 Premier League scores used by the engine come from [openfootball/england](https://github.com/openfootball/england) and are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The published run uses commit `00cad7f57d557747f29980b0879f358a9386b89b`. Please credit openfootball when reusing the scores.
 
-Wyscout match statistics are proprietary. They are not in the working tree. Most of the dissertation paths under `GAP_model_AUG_2022v2/` were removed from rewritten branch history. One extract, the root-level `Brazil_new.csv` from commit `98d5944`, remains reachable from the current branches. Closed pull-request refs and other pre-rewrite SHAs can still reach more of the old files. See [`docs/DATA.md`](docs/DATA.md).
+Wyscout match statistics are proprietary. They are not in the working tree, and the proprietary CSVs (including root-level `Brazil_new.csv` from commit `98d5944` and the dissertation extracts under `GAP_model_AUG_2022v2/`) have been removed from rewritten branch history. Closed pull-request refs, other pre-rewrite SHAs, and GitHub caches may still hold those blobs until GitHub Support purges them. See [`docs/DATA.md`](docs/DATA.md).
 
 ## Limitations and next steps
 
