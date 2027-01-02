@@ -22,9 +22,10 @@ tables `data_all.csv`, `data_all_season.csv`, and `data_all_modified.csv` are
 not in the working tree or in the rewritten history of the published branches.
 A clone of a current branch does not contain those files.
 
-GitHub may still retain unreachable commits from before the rewrite and serve
-them by SHA for a time. Those commits are not part of the current branches.
-Anyone who already cloned the old history may still hold the files locally.
+GitHub may still retain commits from before the rewrite. It can serve them by
+SHA, and the closed pull-request refs from before the rewrite can still reach
+that history. Those commits are not part of the current branches. Anyone who
+already cloned the old history may still hold the files locally.
 
 See `GAP_model_AUG_2022v2/DATA.md` for the file names the R script expects.
 

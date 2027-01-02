@@ -36,6 +36,7 @@ League scores from [openfootball/england](https://github.com/openfootball/englan
 The proprietary CSVs have been removed from the rewritten history of every
 published branch. A clone of a current branch does not contain them.
 
-GitHub may still retain unreachable pre-rewrite commits and serve them by SHA
-for a time. Those commits are not part of the current branches. Existing clones
-of the old history may still contain the files.
+GitHub may still retain pre-rewrite commits. It can serve them by SHA, and the
+closed pull-request refs from before the rewrite can still reach that history.
+Those commits are not part of the current branches. Existing clones of the old
+history may still contain the files.

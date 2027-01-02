@@ -32,7 +32,7 @@ engine/outputs/**/hyperparameter_search.json
 engine/outputs/app/
 
 # Proprietary Wyscout extracts and files derived from them.
-# These must not be committed. See dissertation/DATA.md.
+# These must not be committed. See GAP_model_AUG_2022v2/DATA.md.
 GAP_model_AUG_2022v2/data/*.csv
 GAP_model_AUG_2022v2/data_all.csv
 GAP_model_AUG_2022v2/data_all_modified.csv
@@ -43,3 +43,4 @@ GAP_model_AUG_2022v2/data_all_season.csv
 Thumbs.db
 .idea/
 .vscode/
+
