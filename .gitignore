@@ -1,0 +1,6 @@
+# Proprietary Wyscout extracts and files derived from them.
+# These must not be committed.
+GAP_model_AUG_2022v2/data/*.csv
+GAP_model_AUG_2022v2/data_all.csv
+GAP_model_AUG_2022v2/data_all_modified.csv
+GAP_model_AUG_2022v2/data_all_season.csv

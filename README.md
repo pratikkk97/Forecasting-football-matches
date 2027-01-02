@@ -28,6 +28,8 @@ The project investigates whether predicting *performance* first (via GAP ratings
   - Brazil Serie A & B
 - **Total Matches Used:** ~14,000 (after exclusions)
 
+Wyscout match statistics are proprietary. The original CSVs and the derived tables `data_all.csv`, `data_all_season.csv`, and `data_all_modified.csv` are not included in this repository or in its current git history. The analysis scripts expect those files under `GAP_model_AUG_2022v2/`. Anyone rerunning the 2022 code must supply extracts they are licensed to use.
+
 ---
 
 ## 🧠 Methodology
