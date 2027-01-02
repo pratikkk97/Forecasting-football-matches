@@ -2,8 +2,8 @@
 
 The 2022 MSc analysis used Wyscout match statistics. Wyscout (now part of Hudl)
 treats those extracts as proprietary platform content. The original CSV files
-are **not** shipped in the current working tree, and they have been removed
-from the rewritten history of the published branches.
+are **not** shipped in the current working tree, and they have been removed from
+rewritten branch history.
 
 ## Files the R script expects
 
@@ -33,10 +33,12 @@ League scores from [openfootball/england](https://github.com/openfootball/englan
 
 ## Git history
 
-The proprietary CSVs have been removed from the rewritten history of every
-published branch. A clone of a current branch does not contain them.
+All proprietary CSVs under `GAP_model_AUG_2022v2/`, plus the root-level
+`Brazil_new.csv` from commit `98d5944`, have been removed from rewritten
+branch history (`main` and every `cursor/*` branch tip). A fresh clone that
+only fetches those branches cannot reach the files.
 
-GitHub may still retain pre-rewrite commits. It can serve them by SHA, and the
-closed pull-request refs from before the rewrite can still reach that history.
-Those commits are not part of the current branches. Existing clones of the old
-history may still contain the files.
+Closed pull-request refs (for example the heads of closed PRs #1 and #2),
+other pre-rewrite SHAs, and GitHub caches can still hold or serve the old
+blobs until GitHub Support purges them. Existing clones of that history may
+still contain them.

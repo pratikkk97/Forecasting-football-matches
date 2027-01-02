@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Walk-forward Venue Strength Ratings and comparison with results-only models.
 
-Uses only the CC0 openfootball fixture scores already stored under engine/data.
+Uses only the CC0 openfootball fixture scores downloaded into engine/data.
 Does not download football-data.co.uk, StatsBomb, FBref, Understat, odds, or xG.
 This model is not GAP.
 """
@@ -17,6 +17,8 @@ import numpy as np
 import pandas as pd
 
 from metrics import score_forecasts
+from paths import FIXTURES_PATH
+from paths import OUTPUT_DIR as ENGINE_OUTPUT_DIR
 from results_models import prepare_matches
 from train_results_only import (
     CUTOFF_2026_27,
@@ -29,10 +31,8 @@ from train_results_only import (
 )
 from venue_strength import VenueStrengthConfig, VenueStrengthForecaster, config_grid, ratings_frame
 
-ENGINE_ROOT = Path(__file__).resolve().parents[1]
-FIXTURES_PATH = ENGINE_ROOT / "data" / "processed" / "premier_league_fixtures.parquet"
-RESULTS_ONLY_DIR = ENGINE_ROOT / "outputs" / "results_only"
-OUTPUT_DIR = ENGINE_ROOT / "outputs" / "venue_strength"
+RESULTS_ONLY_DIR = ENGINE_OUTPUT_DIR / "results_only"
+OUTPUT_DIR = ENGINE_OUTPUT_DIR / "venue_strength"
 MODEL_NAME = "venue_strength"
 
 
@@ -256,9 +256,9 @@ def write_markdown_report(
         f"- Hyperparameters chosen on validation seasons: {', '.join(VALIDATION_SEASONS)}.",
         f"- Held-out test seasons: {', '.join(TEST_SEASONS)}.",
         "- 2026/27 is scored only through 12 October 2026 (60 matches). Later fixtures stay unscored.",
-        "- No random split. A match is predicted from earlier results only.",
-        "- Same-day leakage rule: if any kick-off that day is missing, the whole day is predicted before any of that day's results are used. If every kick-off is present, ratings update after each kick-off.",
-        "- Dixon-Coles, Elo, and the frequency baseline are the existing results-only forecasts on the same 3,100 held-out matches.",
+        "- No random split. Every model predicts all matches on a date before any result from that date is used.",
+        "- Same-day rule: kick-off times are stored, and ratings are not updated from an earlier kick-off on the same date.",
+        "- Dixon-Coles, Elo, and the frequency baseline are the existing results-only forecasts on the same held-out matches.",
         "",
         "## Rating rule",
         "",
@@ -400,7 +400,8 @@ def main() -> int:
 
     protocol = {
         "data": "engine/data/processed/premier_league_fixtures.parquet",
-        "source": "openfootball/england CC0 scores already stored in engine/data",
+        "source": "openfootball/england CC0 scores downloaded at commit 00cad7f57d557747f29980b0879f358a9386b89b",
+        "same_day_rule": "every match on a date is predicted before any result from that date is used",
         "history_seasons": f"1992/93 through {HISTORY_SEASONS_END}",
         "validation_seasons": VALIDATION_SEASONS,
         "test_seasons": TEST_SEASONS,

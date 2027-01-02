@@ -25,6 +25,18 @@ Rscript GAP_model_AUG_2022v2/main.R
 
 `main.R` now resolves paths relative to this directory. The original hard-coded
 OneDrive `setwd()` has been removed. Interactive `view()` calls are skipped
-when the script is run with `Rscript`.
+when the script is run with `Rscript`. The scientific code is otherwise the
+2022 analysis, including defects that were present then:
 
-Package requirements are listed in [DESCRIPTION](DESCRIPTION).
+- In `get_initial_GAP_new.R`, a team that played last season starts with home
+  defence equal to its own home attacking mean, and away defence equal to its
+  own away attacking mean. The promoted-team branch calls `which()` with a
+  second argument, which R ignores.
+- Home and away outcome models are binary. Draw probability is the residual
+  `1 - p_home - p_away`. The script reports separate binary RPS values, and
+  the evaluation is in-sample.
+- The model confidence set and `rankProbScore` steps are skipped when those
+  functions or objects are unavailable.
+
+Package requirements are listed in [DESCRIPTION](DESCRIPTION). The repository
+licence is the root [`LICENSE`](../LICENSE) file.

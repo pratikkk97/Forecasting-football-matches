@@ -4,13 +4,12 @@
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 import pandas as pd
 
-ENGINE_ROOT = Path(__file__).resolve().parents[1]
-FIXTURES_PATH = ENGINE_ROOT / "data" / "processed" / "premier_league_fixtures.parquet"
-TEAM_MAP_PATH = ENGINE_ROOT / "data" / "processed" / "team_name_map.parquet"
+from paths import FIXTURES_PATH, PROCESSED_DIR
+
+TEAM_MAP_PATH = PROCESSED_DIR / "team_name_map.parquet"
 
 EXPECTED_TEAMS = {
     "1992/93": 22,
