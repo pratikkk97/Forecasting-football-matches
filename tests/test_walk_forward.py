@@ -172,6 +172,7 @@ def test_dixon_coles_predictions_ignore_same_day_and_future_scores() -> None:
     flipped = _flip_first_same_day_result(matches)
     pred_flipped = run_dixon_coles(flipped, xi=0.0, score_seasons={"2018/19"}, split_name="test")
     pd.testing.assert_frame_equal(_probs(pred.iloc[0:3]), _probs(pred_flipped.iloc[0:3]))
+    assert not _probs(pred.iloc[3:]).equals(_probs(pred_flipped.iloc[3:]))
     later = matches.copy()
     later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "home_score"] = 4
     later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "away_score"] = 0

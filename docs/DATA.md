@@ -17,15 +17,16 @@ The published results use commit
 
 ## Wyscout (used only by the 2022 dissertation)
 
-Wyscout match statistics are proprietary. The original CSVs and the derived
-tables `data_all.csv`, `data_all_season.csv`, and `data_all_modified.csv` are
-not in the working tree or in the rewritten history of the published branches.
-A clone of a current branch does not contain those files.
+Wyscout match statistics are proprietary. The working tree does not ship the
+original CSVs or the derived tables `data_all.csv`, `data_all_season.csv`, and
+`data_all_modified.csv`.
 
-GitHub may still retain commits from before the rewrite. It can serve them by
-SHA, and the closed pull-request refs from before the rewrite can still reach
-that history. Those commits are not part of the current branches. Anyone who
-already cloned the old history may still hold the files locally.
+Most of those paths under `GAP_model_AUG_2022v2/` were removed from rewritten
+branch history. One extract remains reachable from the current branches: the
+root-level `Brazil_new.csv` introduced in commit `98d5944` and later deleted
+from the tree. Closed pull-request refs and other pre-rewrite SHAs can still
+reach more of the old files. Anyone who already cloned that history may still
+hold the files locally.
 
 See `GAP_model_AUG_2022v2/DATA.md` for the file names the R script expects.
 

@@ -54,6 +54,13 @@ python3 -m pip install -e .
 football-forecast
 ```
 
+A non-editable install also works. `football-forecast --help` can run from another directory. The full reproduce command still needs the repository, either as the working directory or through `FOOTBALL_FORECAST_ROOT`:
+
+```bash
+python3 -m pip install .
+FOOTBALL_FORECAST_ROOT=/path/to/Forecasting-football-matches football-forecast
+```
+
 The same pipeline can be run without the console script:
 
 ```bash
@@ -101,7 +108,7 @@ When the licensed Wyscout extracts were present locally, the original script was
 
 Premier League scores used by the engine come from [openfootball/england](https://github.com/openfootball/england) and are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The published run uses commit `00cad7f57d557747f29980b0879f358a9386b89b`. Please credit openfootball when reusing the scores.
 
-Wyscout match statistics are proprietary. The original CSVs and the derived dissertation tables are not in the working tree or in the rewritten history of the published branches. A clone of a current branch does not contain those files. GitHub may still serve a pre-rewrite commit by its old SHA, and the closed pull-request refs from before the rewrite can still reach that history. Those commits are no longer on any branch. See [`docs/DATA.md`](docs/DATA.md).
+Wyscout match statistics are proprietary. They are not in the working tree. Most of the dissertation paths under `GAP_model_AUG_2022v2/` were removed from rewritten branch history. One extract, the root-level `Brazil_new.csv` from commit `98d5944`, remains reachable from the current branches. Closed pull-request refs and other pre-rewrite SHAs can still reach more of the old files. See [`docs/DATA.md`](docs/DATA.md).
 
 ## Limitations and next steps
 
