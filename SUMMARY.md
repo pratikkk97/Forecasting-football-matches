@@ -1,20 +1,12 @@
-# Project Summary
+# Project summary
 
-This project explores how football match outcomes can be predicted more accurately by focusing on **team performance metrics rather than goals**.
+This repository combines Pratik Shetty's 2022 GAP-rating dissertation with a
+reproducible Premier League forecasting engine.
 
-Using the **Generalised Attacking Performance (GAP) rating system**, team attacking and defensive strengths are estimated for home and away matches. These ratings are then used to predict future match statistics and outcomes.
+The dissertation studied whether predicted attacking performance is more useful
+than goals alone. The engine evaluates results-only 1X2 models with chronological
+walk-forward scoring on CC0 openfootball data. On the held-out matches from
+2018/19 to 12 October 2026, Dixon-Coles had the lowest RPS.
 
-### Key Insights:
-- Goals are highly unpredictable and influenced by luck
-- Performance indicators such as **xG, shots on target, smart passes, and penalty-area actions** provide stronger signals
-- GAP-predicted statistics outperform simple averages
-- Combining observed and predicted performance metrics leads to more accurate probabilistic forecasts
-
-### Outcome:
-The research demonstrates that **evaluating teams based on attacking performance quality rather than goals scored** produces more reliable football match predictions.
-
-This approach is valuable for:
-- Sports analytics
-- Betting models
-- Team performance evaluation
-- Recruitment & tactical analysis
+See the README for the evaluation protocol, licensing notes, and the original
+MSc files.

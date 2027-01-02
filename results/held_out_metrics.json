@@ -1,0 +1,67 @@
+{
+  "evaluation": {
+    "competition": "English Premier League",
+    "source": "openfootball/england CC0 scores",
+    "split": "chronological walk-forward",
+    "validation_seasons": [
+      "2015/16",
+      "2016/17",
+      "2017/18"
+    ],
+    "held_out_seasons": [
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22",
+      "2022/23",
+      "2023/24",
+      "2024/25",
+      "2025/26",
+      "2026/27"
+    ],
+    "held_out_cutoff_2026_27": "2026-10-12",
+    "primary_metric": "three-outcome ranked probability score (RPS)"
+  },
+  "held_out": [
+    {
+      "model": "dixon_coles",
+      "split": "test",
+      "season": "ALL",
+      "n": 3100,
+      "log_loss": 0.9731666242884116,
+      "rps": 0.2007132858885572,
+      "brier": 0.5777545358072758,
+      "accuracy": 0.5335483870967742
+    },
+    {
+      "model": "venue_strength",
+      "split": "test",
+      "season": "ALL",
+      "n": 3100,
+      "log_loss": 0.9775668368924584,
+      "rps": 0.2021216629410582,
+      "brier": 0.5811211304876069,
+      "accuracy": 0.532258064516129
+    },
+    {
+      "model": "elo",
+      "split": "test",
+      "season": "ALL",
+      "n": 3100,
+      "log_loss": 0.981105793815144,
+      "rps": 0.2032396064955931,
+      "brier": 0.5832646807073869,
+      "accuracy": 0.5335483870967742
+    },
+    {
+      "model": "frequency",
+      "split": "test",
+      "season": "ALL",
+      "n": 3100,
+      "log_loss": 1.0724108721202494,
+      "rps": 0.2350107698497712,
+      "brier": 0.6489798241741619,
+      "accuracy": 0.4383870967741936
+    }
+  ]
+}

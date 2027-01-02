@@ -1,0 +1,52 @@
+{
+  "data": "engine/data/processed/premier_league_fixtures.parquet",
+  "source": "openfootball/england CC0 scores downloaded at commit 00cad7f57d557747f29980b0879f358a9386b89b",
+  "same_day_rule": "every match on a date is predicted before any result from that date is used",
+  "history_seasons": "1992/93 through 2014/15",
+  "validation_seasons": [
+    "2015/16",
+    "2016/17",
+    "2017/18"
+  ],
+  "test_seasons": [
+    "2018/19",
+    "2019/20",
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25",
+    "2025/26",
+    "2026/27"
+  ],
+  "cutoff_2026_27": "2026-10-12",
+  "model": "Venue Strength Ratings",
+  "not_gap": true,
+  "ratings": [
+    "home_attack from goals scored at home",
+    "home_defence from goals conceded at home",
+    "away_attack from goals scored away",
+    "away_defence from goals conceded away"
+  ],
+  "prediction": "home goals = mean(home home_attack, away away_defence); away goals = mean(away away_attack, home home_defence); written before the update",
+  "learning_rate": 0.15,
+  "home_weight": 0.5,
+  "away_weight": 0.65,
+  "season_carry": 0.9,
+  "mapping": "ordinal",
+  "promoted_prior": "average ratings of teams present last season and absent this season",
+  "comparison_models": [
+    "dixon_coles",
+    "elo",
+    "frequency"
+  ],
+  "comparison_source": "engine/outputs/results_only/predictions.parquet",
+  "excluded_sources": [
+    "football-data.co.uk",
+    "StatsBomb",
+    "FBref",
+    "Understat",
+    "odds",
+    "xG"
+  ]
+}
