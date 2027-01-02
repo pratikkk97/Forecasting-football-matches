@@ -53,7 +53,8 @@ are not used to update a model within the same day.
 
 `pip install -e .` is the documented install. A non-editable `pip install .`
 also works when the command is run from the repository root, or when
-`FOOTBALL_FORECAST_ROOT` points at the clone.
+`FOOTBALL_FORECAST_ROOT` points at the clone. `football-forecast --help`
+does not need the repository to be present.
 
 Scores are never invented. A later local prediction app exists on another
 branch and is intentionally not part of this engine snapshot.

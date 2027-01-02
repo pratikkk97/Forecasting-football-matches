@@ -1,0 +1,42 @@
+{
+  "metric": "three-outcome ranked probability score",
+  "difference": "first model minus second model; negative means the first model is better",
+  "seed": 0,
+  "n_resamples": 5000,
+  "interval": "percentile interval from paired resamples of held-out matches",
+  "forecasts": "results/held_out_forecasts.csv",
+  "comparisons": [
+    {
+      "first": "dixon_coles",
+      "second": "venue_strength",
+      "mean_rps_difference": -0.0014083770525010063,
+      "ci95_low": -0.0027584791055045832,
+      "ci95_high": -5.32333972747097e-05,
+      "n": 3100
+    },
+    {
+      "first": "dixon_coles",
+      "second": "elo",
+      "mean_rps_difference": -0.0025263206070358707,
+      "ci95_low": -0.004453378192338588,
+      "ci95_high": -0.0004931531069844794,
+      "n": 3100
+    },
+    {
+      "first": "venue_strength",
+      "second": "elo",
+      "mean_rps_difference": -0.001117943554534864,
+      "ci95_low": -0.0030192561425679072,
+      "ci95_high": 0.0008033347151501205,
+      "n": 3100
+    },
+    {
+      "first": "dixon_coles",
+      "second": "frequency",
+      "mean_rps_difference": -0.034297483961213945,
+      "ci95_low": -0.039609338307927566,
+      "ci95_high": -0.0290633747329816,
+      "n": 3100
+    }
+  ]
+}

@@ -9,18 +9,12 @@ import shutil
 import sys
 from pathlib import Path
 
-import pandas as pd
-
-from download_openfootball import main as download_main
-from parse_premier_league import main as parse_main
-from paths import FIGURES_DIR, OUTPUT_DIR, RESULTS_DIR
-from plot_results import main as plot_main
-from train_results_only import main as train_results_main
-from train_venue_strength import main as train_venue_main
-from validate_fixtures import main as validate_main
-
 
 def _write_summary() -> Path:
+    import pandas as pd
+
+    from paths import OUTPUT_DIR, RESULTS_DIR
+
     venue_metrics = pd.read_csv(OUTPUT_DIR / "venue_strength" / "metrics.csv")
     held = venue_metrics[(venue_metrics["split"] == "test") & (venue_metrics["season"] == "ALL")].copy()
     held = held.sort_values("rps")
@@ -63,6 +57,15 @@ def main() -> int:
         description="Download CC0 openfootball scores and reproduce the walk-forward Premier League results."
     )
     parser.parse_args()
+
+    from download_openfootball import main as download_main
+    from parse_premier_league import main as parse_main
+    from paths import FIGURES_DIR
+    from plot_results import main as plot_main
+    from train_results_only import main as train_results_main
+    from train_venue_strength import main as train_venue_main
+    from validate_fixtures import main as validate_main
+
     print("1/6 downloading openfootball Premier League files", flush=True)
     download_main()
     print("2/6 parsing the fixture table", flush=True)
@@ -82,7 +85,11 @@ def main() -> int:
     print("6/6 writing figures and compact results", flush=True)
     plot_main()
     summary = _write_summary()
+    from bootstrap_held_out import write_bootstrap
+
+    bootstrap_path = write_bootstrap()
     print(f"wrote {summary}")
+    print(f"wrote {bootstrap_path}")
     print(f"wrote figures under {FIGURES_DIR}")
     return 0
 
