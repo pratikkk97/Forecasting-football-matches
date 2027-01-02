@@ -2,8 +2,8 @@
 
 The 2022 MSc analysis used Wyscout match statistics. Wyscout (now part of Hudl)
 treats those extracts as proprietary platform content. The original CSV files
-remain in this repository's git history, but they are **not** shipped in the
-current working tree.
+are **not** shipped in the current working tree, and they have been removed
+from the rewritten history of the published branches.
 
 ## Files the R script expects
 
@@ -33,5 +33,9 @@ League scores from [openfootball/england](https://github.com/openfootball/englan
 
 ## Git history
 
-Removing the CSVs from the working tree does not remove them from earlier
-commits. Whether to purge that history is a decision for the repository owner.
+The proprietary CSVs have been removed from the rewritten history of every
+published branch. A clone of a current branch does not contain them.
+
+GitHub may still retain unreachable pre-rewrite commits and serve them by SHA
+for a time. Those commits are not part of the current branches. Existing clones
+of the old history may still contain the files.
