@@ -19,7 +19,9 @@ The published results use commit
 
 Wyscout match statistics are proprietary. The original CSVs and the derived
 tables `data_all.csv`, `data_all_season.csv`, and `data_all_modified.csv` have
-been removed from the working tree. They remain in git history.
+been removed from the working tree. They remain in git history. A full clone
+can still recover those files. Removing them from history would rewrite
+published commits, and that step has not been taken.
 
 See `GAP_model_AUG_2022v2/DATA.md` for the file names the R script expects.
 

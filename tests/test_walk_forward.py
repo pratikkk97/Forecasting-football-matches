@@ -1,7 +1,9 @@
 import pandas as pd
 
-from results_models import prepare_matches, scored_history_before
-from train_results_only import iter_prediction_blocks, run_dixon_coles, run_frequency
+from results_models import EloConfig, prepare_matches, scored_history_before
+from train_results_only import iter_prediction_blocks, run_dixon_coles, run_elo, run_frequency
+from train_venue_strength import run_venue_strength
+from venue_strength import VenueStrengthConfig
 
 
 def _fixture_frame() -> pd.DataFrame:
@@ -66,21 +68,32 @@ def _fixture_frame() -> pd.DataFrame:
     )
 
 
+def _probs(pred: pd.DataFrame) -> pd.DataFrame:
+    return pred[["p_home", "p_draw", "p_away"]].reset_index(drop=True)
+
+
+def _flip_same_day_later_result(matches: pd.DataFrame) -> pd.DataFrame:
+    flipped = matches.copy()
+    mask = (flipped["match_date"] == pd.Timestamp("2018-08-11")) & (flipped["home_team"] == "C")
+    flipped.loc[mask, "home_score"] = 3
+    flipped.loc[mask, "away_score"] = 0
+    return flipped
+
+
+def test_known_kickoffs_still_keep_the_whole_day_in_one_block() -> None:
+    matches = prepare_matches(_fixture_frame())
+    day = matches[matches["match_date"] == pd.Timestamp("2018-08-11")]
+    blocks = iter_prediction_blocks(day)
+    assert len(blocks) == 1
+    assert list(blocks[0]["home_team"]) == ["A", "C"]
+
+
 def test_missing_kickoff_keeps_the_whole_day_in_one_block() -> None:
     matches = prepare_matches(_fixture_frame())
     day = matches[matches["match_date"] == pd.Timestamp("2018-08-12")]
     blocks = iter_prediction_blocks(day)
     assert len(blocks) == 1
     assert len(blocks[0]) == 2
-
-
-def test_known_kickoffs_split_a_day_into_ordered_blocks() -> None:
-    matches = prepare_matches(_fixture_frame())
-    day = matches[matches["match_date"] == pd.Timestamp("2018-08-11")]
-    blocks = iter_prediction_blocks(day)
-    assert len(blocks) == 2
-    assert list(blocks[0]["home_team"]) == ["A"]
-    assert list(blocks[1]["home_team"]) == ["C"]
 
 
 def test_scored_history_before_excludes_the_as_of_date() -> None:
@@ -91,23 +104,62 @@ def test_scored_history_before_excludes_the_as_of_date() -> None:
     assert later["match_date"].max() < pd.Timestamp("2018-08-18")
 
 
-def test_frequency_baseline_does_not_use_same_block_results() -> None:
+def test_frequency_baseline_does_not_use_same_day_results() -> None:
     matches = prepare_matches(_fixture_frame())
     pred, _ = run_frequency(matches, {"2018/19"}, "test")
-    # The first scored match has no history, so the forecast is uniform.
-    first = pred.iloc[0]
-    assert first["p_home"] == first["p_draw"] == first["p_away"]
+    same_day = pred.iloc[0:2]
+    assert (same_day["p_home"] == same_day["p_home"].iloc[0]).all()
+    assert (same_day["p_draw"] == same_day["p_draw"].iloc[0]).all()
+    assert (same_day["p_away"] == same_day["p_away"].iloc[0]).all()
+    flipped, _ = run_frequency(_flip_same_day_later_result(matches), {"2018/19"}, "test")
+    pd.testing.assert_frame_equal(_probs(pred.iloc[0:2]), _probs(flipped.iloc[0:2]))
+    assert not _probs(pred.iloc[2:]).equals(_probs(flipped.iloc[2:]))
+
+
+def test_elo_predictions_ignore_same_day_and_future_scores() -> None:
+    matches = prepare_matches(_fixture_frame())
+    config = EloConfig(k=20.0, home_advantage=60.0, season_carry=1.0, promoted_rating=1500.0)
+    pred, _, _ = run_elo(matches, config, {"2018/19"}, "test")
+    flipped, _, _ = run_elo(_flip_same_day_later_result(matches), config, {"2018/19"}, "test")
+    pd.testing.assert_frame_equal(_probs(pred.iloc[0:2]), _probs(flipped.iloc[0:2]))
+    later = matches.copy()
+    later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "home_score"] = 4
+    later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "away_score"] = 0
+    pred_later, _, _ = run_elo(later, config, {"2018/19"}, "test")
+    pd.testing.assert_frame_equal(_probs(pred.iloc[:-1]), _probs(pred_later.iloc[:-1]))
+
+
+def test_venue_strength_predictions_ignore_same_day_and_future_scores() -> None:
+    matches = prepare_matches(_fixture_frame())
+    config = VenueStrengthConfig(
+        learning_rate=0.15,
+        home_weight=0.5,
+        away_weight=0.65,
+        season_carry=0.9,
+        mapping="ordinal",
+    )
+    pred, _, model = run_venue_strength(matches, config, {"2018/19"}, "test")
+    flipped, _, _ = run_venue_strength(
+        _flip_same_day_later_result(matches), config, {"2018/19"}, "test"
+    )
+    pd.testing.assert_frame_equal(_probs(pred.iloc[0:2]), _probs(flipped.iloc[0:2]))
+    later = matches.copy()
+    later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "home_score"] = 4
+    later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "away_score"] = 0
+    pred_later, _, _ = run_venue_strength(later, config, {"2018/19"}, "test")
+    pd.testing.assert_frame_equal(_probs(pred.iloc[:-1]), _probs(pred_later.iloc[:-1]))
+    assert model.history_x
 
 
 def test_dixon_coles_predictions_ignore_same_day_and_future_scores() -> None:
     matches = prepare_matches(_fixture_frame())
     pred = run_dixon_coles(matches, xi=0.0, score_seasons={"2018/19"}, split_name="test")
     assert len(pred) == 5
-    # Re-running after flipping a later result must not change earlier forecasts.
-    flipped = matches.copy()
-    flipped.loc[flipped["match_date"] == pd.Timestamp("2018-08-18"), "home_score"] = 4
-    flipped.loc[flipped["match_date"] == pd.Timestamp("2018-08-18"), "away_score"] = 0
+    flipped = _flip_same_day_later_result(matches)
     pred_flipped = run_dixon_coles(flipped, xi=0.0, score_seasons={"2018/19"}, split_name="test")
-    earlier = pred.iloc[:-1][["p_home", "p_draw", "p_away"]].to_numpy()
-    earlier_flipped = pred_flipped.iloc[:-1][["p_home", "p_draw", "p_away"]].to_numpy()
-    assert (earlier == earlier_flipped).all()
+    pd.testing.assert_frame_equal(_probs(pred.iloc[0:2]), _probs(pred_flipped.iloc[0:2]))
+    later = matches.copy()
+    later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "home_score"] = 4
+    later.loc[later["match_date"] == pd.Timestamp("2018-08-18"), "away_score"] = 0
+    pred_later = run_dixon_coles(later, xi=0.0, score_seasons={"2018/19"}, split_name="test")
+    pd.testing.assert_frame_equal(_probs(pred.iloc[:-1]), _probs(pred_later.iloc[:-1]))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Walk-forward training and scoring of results-only Premier League models.
 
-Uses only the CC0 openfootball fixture scores already stored under engine/data.
+Uses only the CC0 openfootball fixture scores downloaded into engine/data.
 Does not download football-data.co.uk, StatsBomb, FBref, Understat, odds, or xG.
 GAP ratings are not fit: they need performance statistics, not goals alone.
 """
@@ -16,6 +16,8 @@ import numpy as np
 import pandas as pd
 
 from metrics import outcomes_from_scores, score_forecasts
+from paths import FIXTURES_PATH
+from paths import OUTPUT_DIR as ENGINE_OUTPUT_DIR
 from results_models import (
     DixonColesModel,
     EloConfig,
@@ -25,9 +27,7 @@ from results_models import (
     prepare_matches,
 )
 
-ENGINE_ROOT = Path(__file__).resolve().parents[1]
-FIXTURES_PATH = ENGINE_ROOT / "data" / "processed" / "premier_league_fixtures.parquet"
-OUTPUT_DIR = ENGINE_ROOT / "outputs" / "results_only"
+OUTPUT_DIR = ENGINE_OUTPUT_DIR / "results_only"
 
 HISTORY_SEASONS_END = "2014/15"
 VALIDATION_SEASONS = ["2015/16", "2016/17", "2017/18"]
@@ -62,17 +62,12 @@ def season_team_sets(matches: pd.DataFrame) -> dict[str, set[str]]:
 
 
 def iter_prediction_blocks(day_matches: pd.DataFrame) -> list[pd.DataFrame]:
-    """Split a calendar day into leakage-safe prediction blocks.
+    """Predict every match on a date before any result from that date is used.
 
-    If every match that day has a kick-off time, later kick-offs may use earlier
-    results from the same day. If any kick-off is missing, the whole day is one
-    block: every match is predicted before any result from that day is used.
+    Kick-off times stay on the fixture table. They are not used to update
+    ratings or frequencies within the same day, so Elo, the frequency baseline,
+    Venue Strength Ratings and Dixon-Coles share one information set.
     """
-    if bool(day_matches["has_kickoff"].all()):
-        blocks = []
-        for _, group in day_matches.groupby("kickoff_minutes", sort=True):
-            blocks.append(group)
-        return blocks
     return [day_matches]
 
 
@@ -381,8 +376,8 @@ def write_markdown_report(
         f"- Hyperparameters chosen on validation seasons: {', '.join(VALIDATION_SEASONS)}.",
         f"- Held-out test seasons: {', '.join(TEST_SEASONS)}.",
         "- 2026/27 is scored only through 12 October 2026 (60 matches). Later fixtures stay unscored.",
-        "- No random split. A match is predicted from earlier results only.",
-        "- Same-day leakage rule: if any kick-off that day is missing, the whole day is predicted before any of that day's results are used. If every kick-off is present, Elo and the frequency baseline update after each kick-off. Dixon-Coles is refit once per match date from earlier dates only.",
+        "- No random split. Every model predicts all matches on a date before any result from that date is used.",
+        "- Same-day rule: kick-off times are stored, and no model updates from an earlier kick-off on the same date. Dixon-Coles is refit once per match date from earlier dates only.",
         "",
         "## Chosen hyperparameters",
         "",
@@ -487,7 +482,8 @@ def main() -> int:
     )
     protocol = {
         "data": "engine/data/processed/premier_league_fixtures.parquet",
-        "source": "openfootball/england CC0 scores already stored in engine/data",
+        "source": "openfootball/england CC0 scores downloaded at commit 00cad7f57d557747f29980b0879f358a9386b89b",
+        "same_day_rule": "every match on a date is predicted before any result from that date is used",
         "history_seasons": f"1992/93 through {HISTORY_SEASONS_END}",
         "validation_seasons": VALIDATION_SEASONS,
         "test_seasons": TEST_SEASONS,
@@ -506,7 +502,7 @@ def main() -> int:
             "promoted_prior": "mean attack and defence of teams present in the previous fit and absent from the current fitting window; fallback attack -0.20, defence 0.20",
             "small_sample_ridge": "teams with fewer than 20 window matches are shrunk toward the promoted prior; other teams are shrunk lightly toward the previous fit",
         },
-        "frequency": "expanding historical home/draw/away rates from earlier scored matches",
+        "frequency": "expanding historical home/draw/away rates from scored matches on earlier dates",
         "gap": "not fit; GAP needs performance statistics, not goals alone",
         "excluded_sources": [
             "football-data.co.uk",

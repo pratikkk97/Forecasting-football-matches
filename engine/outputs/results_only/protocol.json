@@ -1,6 +1,7 @@
 {
   "data": "engine/data/processed/premier_league_fixtures.parquet",
-  "source": "openfootball/england CC0 scores already stored in engine/data",
+  "source": "openfootball/england CC0 scores downloaded at commit 00cad7f57d557747f29980b0879f358a9386b89b",
+  "same_day_rule": "every match on a date is predicted before any result from that date is used",
   "history_seasons": "1992/93 through 2014/15",
   "validation_seasons": [
     "2015/16",
@@ -33,7 +34,7 @@
     "promoted_prior": "mean attack and defence of teams present in the previous fit and absent from the current fitting window; fallback attack -0.20, defence 0.20",
     "small_sample_ridge": "teams with fewer than 20 window matches are shrunk toward the promoted prior; other teams are shrunk lightly toward the previous fit"
   },
-  "frequency": "expanding historical home/draw/away rates from earlier scored matches",
+  "frequency": "expanding historical home/draw/away rates from scored matches on earlier dates",
   "gap": "not fit; GAP needs performance statistics, not goals alone",
   "excluded_sources": [
     "football-data.co.uk",
